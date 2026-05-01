@@ -3,6 +3,7 @@ import { Noto_Sans_JP, Playfair_Display } from "next/font/google";
 
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { defaultOgImagePath, getSiteUrl } from "@/lib/site";
 
 import "./globals.css";
 
@@ -20,13 +21,34 @@ const playfairDisplay = Playfair_Display({
   display: "swap",
 });
 
+const siteUrl = getSiteUrl();
+const siteName = "my notes";
+const defaultDescription = "日々の気づきや技術・読書の記録";
+
 export const metadata: Metadata = {
+  metadataBase: siteUrl,
   title: {
-    default: "my notes",
-    template: "%s | my notes",
+    default: siteName,
+    template: `%s | ${siteName}`,
   },
-  description: "日々の気づきや技術・読書の記録",
+  description: defaultDescription,
   /** タブ／ブックマーク用アイコンは `src/app/favicon.ico`・`icon.png`・`apple-icon.png` のファイル規約で付与 @see https://nextjs.org/docs/app/api-reference/file-conventions/metadata/app-icons */
+  applicationName: siteName,
+  openGraph: {
+    type: "website",
+    locale: "ja_JP",
+    siteName,
+    title: siteName,
+    description: defaultDescription,
+    images: [{ url: defaultOgImagePath, alt: siteName }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteName,
+    description: defaultDescription,
+    images: [defaultOgImagePath],
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({

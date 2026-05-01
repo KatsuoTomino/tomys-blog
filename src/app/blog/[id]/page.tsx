@@ -8,6 +8,7 @@ import { ja } from "date-fns/locale";
 import { ArticleBody } from "@/components/blog/ArticleBody";
 import { CategoryBadge } from "@/components/blog/CategoryBadge";
 import { getAllBlogIds, getAdjacentBlogs, getBlog } from "@/lib/microcms";
+import { defaultOgImagePath } from "@/lib/site";
 
 /** ISR: 60 秒ごとに再検証 */
 export const revalidate = 60;
@@ -27,17 +28,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!blog) return { title: "記事が見つかりません" };
 
   const description = blog.description ?? blog.title;
+  const path = `/blog/${id}`;
   return {
     title: blog.title,
     description,
+    alternates: { canonical: path },
     openGraph: {
       title: blog.title,
       description,
       type: "article",
       publishedTime: blog.publishedAt,
-      ...(blog.thumbnail?.url
-        ? { images: [{ url: blog.thumbnail.url }] }
-        : {}),
+      url: path,
+      images: [{ url: defaultOgImagePath, alt: "my notes" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: blog.title,
+      description,
+      images: [defaultOgImagePath],
     },
   };
 }

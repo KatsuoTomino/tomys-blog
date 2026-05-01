@@ -6,6 +6,7 @@ import { ArticleList } from "@/components/blog/ArticleList";
 import { FetchErrorBanner } from "@/components/blog/FetchErrorBanner";
 import { Pagination } from "@/components/blog/Pagination";
 import { getBlogsByCategoryId, getCategoryBySlug } from "@/lib/microcms";
+import { defaultOgImagePath } from "@/lib/site";
 
 const LIMIT = 9;
 
@@ -19,9 +20,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const category = await getCategoryBySlug(slug);
   if (!category) return { title: "カテゴリが見つかりません" };
+  const title = `${category.name}の記事`;
+  const description = `${category.name} カテゴリの記事一覧です。`;
+  const path = `/category/${slug}`;
   return {
-    title: `${category.name}の記事`,
-    description: `${category.name} カテゴリの記事一覧です。`,
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      title,
+      description,
+      url: path,
+      images: [{ url: defaultOgImagePath, alt: "my notes" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | my notes`,
+      description,
+      images: [defaultOgImagePath],
+    },
   };
 }
 

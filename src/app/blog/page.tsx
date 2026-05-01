@@ -4,10 +4,24 @@ import { ArticleList } from "@/components/blog/ArticleList";
 import { FetchErrorBanner } from "@/components/blog/FetchErrorBanner";
 import { Pagination } from "@/components/blog/Pagination";
 import { getBlogs } from "@/lib/microcms";
+import { defaultOgImagePath } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "すべての記事",
   description: "my notes に投稿されたすべての記事一覧です。",
+  alternates: { canonical: "/blog" },
+  openGraph: {
+    title: "すべての記事",
+    description: "my notes に投稿されたすべての記事一覧です。",
+    url: "/blog",
+    images: [{ url: defaultOgImagePath, alt: "my notes" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "すべての記事 | my notes",
+    description: "my notes に投稿されたすべての記事一覧です。",
+    images: [defaultOgImagePath],
+  },
 };
 
 const LIMIT = 9;
