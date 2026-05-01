@@ -26,10 +26,7 @@ export const metadata: Metadata = {
     template: "%s | my notes",
   },
   description: "日々の気づきや技術・読書の記録",
-  /** `src/app/favicon.ico` と併せてタブアイコンに使用 @see https://nextjs.org/docs/app/api-reference/file-conventions/metadata/app-icons */
-  icons: {
-    icon: [{ url: "/favicon.ico", sizes: "any" }],
-  },
+  /** タブ／ブックマーク用アイコンは `src/app/favicon.ico`・`icon.png`・`apple-icon.png` のファイル規約で付与 @see https://nextjs.org/docs/app/api-reference/file-conventions/metadata/app-icons */
 };
 
 export default function RootLayout({
