@@ -25,6 +25,9 @@ const siteUrl = getSiteUrl();
 const siteName = "my notes";
 const defaultDescription = "日々の気づきや技術・読書の記録";
 
+/** Search Console 用。Git に載せないため環境変数のみ。未設定時は meta を出さない。 @see https://nextjs.org/docs/app/api-reference/functions/generate-metadata#verification */
+const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: {
@@ -49,6 +52,13 @@ export const metadata: Metadata = {
     images: [defaultOgImagePath],
   },
   robots: { index: true, follow: true },
+  ...(googleSiteVerification
+    ? {
+        verification: {
+          google: googleSiteVerification,
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({

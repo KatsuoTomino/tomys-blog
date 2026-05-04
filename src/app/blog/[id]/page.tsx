@@ -7,6 +7,7 @@ import { ja } from "date-fns/locale";
 
 import { ArticleBody } from "@/components/blog/ArticleBody";
 import { CategoryBadge } from "@/components/blog/CategoryBadge";
+import { ArticleJsonLd } from "@/components/seo/ArticleJsonLd";
 import { getAllBlogIds, getAdjacentBlogs, getBlog } from "@/lib/microcms";
 import { defaultOgImagePath } from "@/lib/site";
 
@@ -29,6 +30,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const description = blog.description ?? blog.title;
   const path = `/blog/${id}`;
+  const ogImage = blog.thumbnail?.url
+    ? { url: blog.thumbnail.url, alt: blog.title }
+    : { url: defaultOgImagePath, alt: "my notes" };
   return {
     title: blog.title,
     description,
@@ -38,14 +42,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       type: "article",
       publishedTime: blog.publishedAt,
+      modifiedTime: blog.revisedAt,
       url: path,
-      images: [{ url: defaultOgImagePath, alt: "my notes" }],
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
       title: blog.title,
       description,
-      images: [defaultOgImagePath],
+      images: [ogImage.url],
     },
   };
 }
@@ -65,6 +70,7 @@ export default async function BlogDetailPage({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-3xl">
+      <ArticleJsonLd blog={blog} />
       {/* 1. パンくずリスト */}
       <nav
         aria-label="パンくずリスト"
